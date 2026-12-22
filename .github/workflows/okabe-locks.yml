@@ -1,0 +1,58 @@
+name: okabe-locks
+
+# Resolves the hash locks for the optional engines on GitHub's Windows runner and uploads them.
+# The locks are reviewed and committed to okabe/locks/out/ by hand; this workflow never pushes.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  UPSTREAM: https://github.com/debpalash/VoiceStudio.git
+  SHA: 8f567641a2dfb06ee12b67600055dd961a4e2a32
+
+jobs:
+  locks:
+    runs-on: windows-2022
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Get this repo
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: okabe-repo
+          persist-credentials: false
+
+      - name: Get upstream at the audited commit
+        run: |
+          git config --global core.autocrlf false
+          git init -q src
+          git -C src fetch -q --depth 1 "$UPSTREAM" "$SHA"
+          git -C src checkout -q FETCH_HEAD
+          test "$(git -C src rev-parse HEAD)" = "$SHA"
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: '0.12.13'
+          enable-cache: false
+
+      - name: Pythons
+        run: uv python install 3.10 3.11 3.12
+
+      - name: Compile the locks
+        run: uv run --no-project --python 3.12 python okabe-repo/okabe/locks/make_locks.py compile --vs src --out locks-out
+
+      - name: Dry-run every lock with --require-hashes
+        run: uv run --no-project --python 3.12 python okabe-repo/okabe/locks/make_locks.py check --locks locks-out
+
+      - name: Upload
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: okabe-locks
+          retention-days: 7
+          path: locks-out/
