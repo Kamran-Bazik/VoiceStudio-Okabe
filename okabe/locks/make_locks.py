@@ -2,6 +2,7 @@
 
   python make_locks.py compile --vs <upstream checkout> --out <dir>
   python make_locks.py check   --locks <dir>
+  python make_locks.py trial   --locks <dir> --engine E --variant V --module M
 
 compile: fetches each engine source at its pinned commit, checks that targets.json still
 matches upstream's sidecar_install.py, runs `uv pip compile --generate-hashes` for
@@ -11,6 +12,7 @@ and report.md (package counts, sdist-only packages).
 
 check: for every lock in manifest.json, `uv pip install --dry-run --require-hashes --no-deps`
 into a throwaway venv of the right Python, with the same index arguments the app will use.
+trial: a real install of one lock (both uv calls the patched app makes) and an import.
 Runs on the GitHub Windows runner only; nothing here is meant for the laptop.
 """
 import argparse, io, json, os, re, shutil, subprocess, sys, tarfile, tempfile, urllib.request
@@ -171,14 +173,42 @@ def check_all(locks):
     print("all locks resolve with --require-hashes")
 
 
+def trial(locks, engine, variant, module):
+    """Real install of one small lock the way the patched app does it (two uv calls), then import."""
+    locks = Path(locks).resolve()
+    e = json.loads((locks / "manifest.json").read_text(encoding="utf-8"))["engines"][engine][variant]
+    t = next(t for t in TARGETS["targets"] if t["engine"] == engine and t["variant"] == variant)
+    work = Path(tempfile.mkdtemp(prefix="okabe-trial-"))
+    checkout = fetch_source(t["source"], work) if t.get("source") else None
+    venv = work / "venv"
+    run(["uv", "venv", "--python", e["python"], venv])
+    args = []
+    for u in e["index_urls"]:
+        args += ["--extra-index-url", u]
+    if args:
+        args += ["--index-strategy", "unsafe-best-match"]
+    run(["uv", "pip", "install", "--python", venv, "--require-hashes", "--no-deps", "-r", locks / e["lock"], *args, *e["args"]])
+    if e["editable"]:
+        run(["uv", "pip", "install", "--python", venv, "--no-deps", "--no-build-isolation",
+             "-e", e["editable"].replace("{checkout}", str(checkout))])
+    py = venv / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+    run([py, "-c", f"import {module}; print('import ok:', {module}.__name__)"], cwd=work)
+    run(["uv", "pip", "check", "--python", venv])
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("mode", choices=["compile", "check"])
+    ap.add_argument("mode", choices=["compile", "check", "trial"])
     ap.add_argument("--vs")
     ap.add_argument("--out")
     ap.add_argument("--locks")
+    ap.add_argument("--engine")
+    ap.add_argument("--variant")
+    ap.add_argument("--module")
     a = ap.parse_args()
     if a.mode == "compile":
         compile_all(a.vs, a.out)
-    else:
+    elif a.mode == "check":
         check_all(a.locks)
+    else:
+        trial(a.locks, a.engine, a.variant, a.module)

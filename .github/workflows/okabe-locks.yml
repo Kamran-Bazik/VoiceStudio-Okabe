@@ -49,6 +49,14 @@ jobs:
       - name: Dry-run every lock with --require-hashes
         run: uv run --no-project --python 3.12 python okabe-repo/okabe/locks/make_locks.py check --locks locks-out
 
+      - name: Real install trials (the app's two uv calls) for three engines
+        run: |
+          set -e
+          M="uv run --no-project --python 3.12 python okabe-repo/okabe/locks/make_locks.py trial --locks locks-out"
+          $M --engine moss-tts-nano --variant cpu --module moss_tts_nano
+          $M --engine supertonic3 --variant any --module supertonic
+          $M --engine indextts2 --variant any --module indextts
+
       - name: Upload
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

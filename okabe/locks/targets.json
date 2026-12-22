@@ -27,7 +27,7 @@
      "requirements": ["-r {src}/requirements.txt"], "indexes": [],
      "upstream_has": ["4fb32c481302d8858c3aec6a1c2a8b4cea8894c0"]},
     {"engine": "ace-music-flash", "variant": "any", "python": "3.12", "source": "ACE-Music-V1-Flash",
-     "requirements": ["-e {src}", "torch>=2.14"], "indexes": ["cu130"], "build": ["setuptools>=68"], "editable": "{checkout}",
+     "requirements": ["-e {src}", "torch>=2.14"], "indexes": [], "_note": "upstream adds no torch index here; torch is only in extras, so tool.uv.sources (cu130) does not apply and PyPI torch is used, as upstream", "build": ["setuptools>=68"], "editable": "{checkout}",
      "upstream_has": ["929bfb7546387d5b4a5ef3135612af0c768a3977", "(\"-e\", \"{checkout}\", \"torch>=2.14\")"]},
     {"engine": "moss-soundeffect", "variant": "cuda", "python": "3.12", "source": "MOSS-TTS",
      "requirements": ["-e {src}/moss_soundeffect_v2", "torch==2.9.0+cu128", "torchaudio==2.9.0+cu128", "torchvision==0.24.0+cu128"], "indexes": ["cu128"], "build": ["setuptools>=68", "wheel"], "editable": "{checkout}/moss_soundeffect_v2",
