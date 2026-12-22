@@ -15,7 +15,7 @@
   },
   "targets": [
     {"engine": "indextts2", "variant": "any", "python": "3.11", "source": "index-tts",
-     "requirements": ["-e {src}"], "indexes": ["cu128"], "build": ["hatchling"], "editable": "{checkout}",
+     "requirements": ["-e {src}"], "indexes": ["cu128"], "build": ["hatchling", "editables"], "editable": "{checkout}",
      "upstream_has": ["bf2e967fac7933197143b017a60820b1ad40c448", "(\"-e\", \"{checkout}\")"]},
     {"engine": "moss-tts-v15", "variant": "cuda", "python": "3.11", "source": "MOSS-TTS",
      "requirements": ["-e {src}[torch-runtime]", "torchcodec===0.8.1"], "indexes": ["cu128"], "build": ["setuptools>=68", "wheel"], "editable": "{checkout}",
