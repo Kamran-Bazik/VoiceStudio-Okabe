@@ -1,0 +1,264 @@
+{
+ "upstream_sha": "8f567641a2dfb06ee12b67600055dd961a4e2a32",
+ "platform": "x86_64-pc-windows-msvc",
+ "engines": {
+  "indextts2": {
+   "any": {
+    "lock": "indextts2__any.txt",
+    "python": "3.11",
+    "index_urls": [
+     "https://download.pytorch.org/whl/cu128"
+    ],
+    "args": [],
+    "editable": "{checkout}",
+    "packages": 137,
+    "sdist_only": [
+     "argbind==0.3.9",
+     "distance==0.1.3",
+     "jieba==0.42.1",
+     "openai-whisper==20250625",
+     "randomname==0.2.1",
+     "unidic-lite==1.0.8"
+    ]
+   }
+  },
+  "moss-tts-v15": {
+   "cuda": {
+    "lock": "moss-tts-v15__cuda.txt",
+    "python": "3.11",
+    "index_urls": [
+     "https://download.pytorch.org/whl/cu128"
+    ],
+    "args": [],
+    "editable": "{checkout}",
+    "packages": 91,
+    "sdist_only": []
+   }
+  },
+  "confucius4-tts": {
+   "cuda": {
+    "lock": "confucius4-tts__cuda.txt",
+    "python": "3.10",
+    "index_urls": [
+     "https://download.pytorch.org/whl/cu128"
+    ],
+    "args": [],
+    "editable": null,
+    "packages": 101,
+    "sdist_only": []
+   },
+   "cpu": {
+    "lock": "confucius4-tts__cpu.txt",
+    "python": "3.10",
+    "index_urls": [],
+    "args": [],
+    "editable": null,
+    "packages": 101,
+    "sdist_only": []
+   }
+  },
+  "ace-music-flash": {
+   "any": {
+    "lock": "ace-music-flash__any.txt",
+    "python": "3.12",
+    "index_urls": [],
+    "args": [],
+    "editable": "{checkout}",
+    "packages": 49,
+    "sdist_only": []
+   }
+  },
+  "moss-soundeffect": {
+   "cuda": {
+    "lock": "moss-soundeffect__cuda.txt",
+    "python": "3.12",
+    "index_urls": [
+     "https://download.pytorch.org/whl/cu128"
+    ],
+    "args": [],
+    "editable": "{checkout}/moss_soundeffect_v2",
+    "packages": 132,
+    "sdist_only": [
+     "argbind==0.3.9",
+     "randomname==0.2.1"
+    ]
+   }
+  },
+  "supertonic3": {
+   "any": {
+    "lock": "supertonic3__any.txt",
+    "python": "3.11",
+    "index_urls": [],
+    "args": [],
+    "editable": null,
+    "packages": 24,
+    "sdist_only": []
+   }
+  },
+  "pockettts": {
+   "any": {
+    "lock": "pockettts__any.txt",
+    "python": "3.11",
+    "index_urls": [
+     "https://download.pytorch.org/whl/cpu"
+    ],
+    "args": [],
+    "editable": null,
+    "packages": 50,
+    "sdist_only": []
+   }
+  },
+  "voxcpm2": {
+   "cuda": {
+    "lock": "voxcpm2__cuda.txt",
+    "python": "3.11",
+    "index_urls": [
+     "https://download.pytorch.org/whl/cu128"
+    ],
+    "args": [
+     "--only-binary",
+     "kaldifst"
+    ],
+    "editable": null,
+    "packages": 151,
+    "sdist_only": [
+     "antlr4-python3-runtime==4.9.3",
+     "argbind==0.3.9",
+     "crcmod==1.7",
+     "jieba==0.42.1",
+     "oss2==2.19.1"
+    ]
+   },
+   "cpu": {
+    "lock": "voxcpm2__cpu.txt",
+    "python": "3.11",
+    "index_urls": [
+     "https://download.pytorch.org/whl/cpu"
+    ],
+    "args": [
+     "--only-binary",
+     "kaldifst"
+    ],
+    "editable": null,
+    "packages": 151,
+    "sdist_only": [
+     "antlr4-python3-runtime==4.9.3",
+     "argbind==0.3.9",
+     "crcmod==1.7",
+     "jieba==0.42.1",
+     "oss2==2.19.1"
+    ]
+   }
+  },
+  "qwen3-tts": {
+   "cuda": {
+    "lock": "qwen3-tts__cuda.txt",
+    "python": "3.11",
+    "index_urls": [
+     "https://download.pytorch.org/whl/cu128"
+    ],
+    "args": [],
+    "editable": null,
+    "packages": 90,
+    "sdist_only": [
+     "sox==1.5.0"
+    ]
+   }
+  },
+  "moss-tts-nano": {
+   "cuda": {
+    "lock": "moss-tts-nano__cuda.txt",
+    "python": "3.11",
+    "index_urls": [
+     "https://download.pytorch.org/whl/cu128"
+    ],
+    "args": [],
+    "editable": "{checkout}",
+    "packages": 48,
+    "sdist_only": []
+   },
+   "cpu": {
+    "lock": "moss-tts-nano__cpu.txt",
+    "python": "3.11",
+    "index_urls": [],
+    "args": [],
+    "editable": "{checkout}",
+    "packages": 48,
+    "sdist_only": []
+   }
+  },
+  "cosyvoice": {
+   "cuda": {
+    "lock": "cosyvoice__cuda.txt",
+    "python": "3.10",
+    "index_urls": [
+     "https://download.pytorch.org/whl/cu128"
+    ],
+    "args": [
+     "--only-binary",
+     "pyworld"
+    ],
+    "editable": null,
+    "packages": 124,
+    "sdist_only": [
+     "antlr4-python3-runtime==4.9.3",
+     "openai-whisper==20250625",
+     "wget==3.2"
+    ]
+   },
+   "cpu": {
+    "lock": "cosyvoice__cpu.txt",
+    "python": "3.10",
+    "index_urls": [
+     "https://download.pytorch.org/whl/cpu"
+    ],
+    "args": [
+     "--only-binary",
+     "pyworld"
+    ],
+    "editable": null,
+    "packages": 124,
+    "sdist_only": [
+     "antlr4-python3-runtime==4.9.3",
+     "openai-whisper==20250625",
+     "wget==3.2"
+    ]
+   }
+  },
+  "cohere-transcribe": {
+   "cuda": {
+    "lock": "cohere-transcribe__cuda.txt",
+    "python": "3.11",
+    "index_urls": [
+     "https://download.pytorch.org/whl/cu128"
+    ],
+    "args": [],
+    "editable": null,
+    "packages": 48,
+    "sdist_only": []
+   },
+   "cpu": {
+    "lock": "cohere-transcribe__cpu.txt",
+    "python": "3.11",
+    "index_urls": [
+     "https://download.pytorch.org/whl/cpu"
+    ],
+    "args": [],
+    "editable": null,
+    "packages": 48,
+    "sdist_only": []
+   }
+  },
+  "translation-deep-translator": {
+   "any": {
+    "lock": "translation-deep-translator__any.txt",
+    "python": "3.11",
+    "index_urls": [],
+    "args": [],
+    "editable": null,
+    "packages": 9,
+    "sdist_only": []
+   }
+  }
+ }
+}

@@ -155,6 +155,22 @@ jobs:
           test -d win-unpacked
           grep -q '"site": ""' win-unpacked/resources/config/analytics.json
           grep -q 'okabe: race hf-mirror.com only' win-unpacked/resources/backend/services/endpoint_race.py
+          B=win-unpacked/resources/backend
+          grep -q -- '"--require-hashes", "--no-deps", "-r"' $B/services/sidecar_install.py
+          grep -q -- '"--no-deps", "--no-build-isolation"' $B/services/sidecar_install.py
+          ! grep -q 'target = \[_expand(arg, checkout) for arg in spec.install_args\]' $B/services/sidecar_install.py
+          grep -q '06763950eac213fec40672af7aed85b025716a59' $B/engines/moss_tts_nano_subprocess/main.py
+          grep -q '06763950eac213fec40672af7aed85b025716a59' $B/services/tts_backend.py
+          grep -q 'USE_MODELSCOPE' $B/engines/indextts/main.py
+          grep -q '36b10dd6ff5026e333123bda5f6366de27c8b7a1' $B/engines/confucius4/main.py
+          grep -q 'SoniTranslate is disabled in this Okabe build' $B/services/sonitranslate.py
+          grep -q -- '"--require-hashes", "--no-deps", "-r", str(_okabe_lock)' $B/api/routers/engines.py
+          test "$(grep -l 'Disabled in this Okabe build' $B/engines/*/bootstrap.py | wc -l)" = 5
+          test -f $B/okabe_locks/manifest.json
+          test "$(ls $B/okabe_locks/*__*.txt | wc -l)" = 18
+
+      - name: Dry-run the packaged engine locks with --require-hashes
+        run: uv run --no-project --python 3.12 python okabe-repo/okabe/locks/make_locks.py check --locks src/electron/release/win-unpacked/resources/backend/okabe_locks
 
       - name: Collect the outputs
         run: |
